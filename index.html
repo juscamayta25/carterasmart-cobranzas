@@ -159,5 +159,22 @@
     <svg class="icon" aria-hidden="true"><use href="#icon-info"/></svg>
     <p>Aplicación demostrativa con datos ficticios. Las prioridades son referenciales y no constituyen decisiones crediticias automatizadas</p>
   </footer>
+
+  <dialog class="explanation-dialog" id="priority-explanation" aria-labelledby="explanation-title">
+    <header class="panel-heading">
+      <span class="indicator-icon tone-blue"><svg class="icon" aria-hidden="true"><use href="#icon-info"/></svg></span>
+      <h2 id="explanation-title">¿Por qué esta prioridad?</h2>
+    </header>
+    <dl class="explanation-details">
+      <div><dt>ID del contrato</dt><dd id="explanation-contract" class="contract-id"></dd></div>
+      <div><dt>Días de atraso</dt><dd id="explanation-days"></dd></div>
+      <div><dt>Prioridad asignada</dt><dd><span id="explanation-priority"></span></dd></div>
+      <div><dt>Regla aplicada</dt><dd id="explanation-rule"></dd></div>
+    </dl>
+    <p id="explanation-text" class="explanation-text"></p>
+    <form method="dialog" class="explanation-actions">
+      <button type="submit" class="button button-primary" id="close-explanation" autofocus>Cerrar explicación</button>
+    </form>
+  </dialog>
 </body>
 </html>

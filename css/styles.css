@@ -134,11 +134,22 @@ thead th { border-block: 1px solid #e5eaf5; font-weight: 680; white-space: nowra
 td { border-top: 1px solid #edf0f6; overflow-wrap: anywhere; }
 tbody tr:nth-child(even) { background: #fafbfe; }
 .contract-id { color: #2448ad; font-family: ui-monospace, Consolas, monospace; }
+.explanation-button { min-height: 32px; margin-inline-start: 10px; padding: 4px 8px; border-color: #dbe5fb; background: #f0f4ff; color: #2349b6; font-size: .8125rem; white-space: nowrap; }
+.explanation-button:hover { border-color: #a3b7ec; background: #e5edff; }
 .numeric { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
 td:last-child .priority { white-space: nowrap; }
 .empty-table { padding: 19px; border-top: 1px solid #e5eaf5; color: var(--muted); font-size: .875rem; text-align: center; }
 .footer { display: flex; align-items: flex-start; gap: 8px; padding-block: 18px 23px; color: var(--muted); font-size: .8125rem; line-height: 1.4; }
 .footer .icon { color: #3d5cad; }
+
+.explanation-dialog { width: min(32rem, calc(100% - 32px)); max-height: calc(100% - 32px); padding: 22px; border: 1px solid var(--line); border-radius: 15px; color: var(--ink); background: var(--white); box-shadow: 0 24px 70px #101a3440; }
+.explanation-dialog::backdrop { background: #101a3460; }
+.explanation-dialog h2 { font-size: 1.25rem; }
+.explanation-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; margin-block: 18px; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: #f4f6fc; }
+.explanation-details dt { margin-bottom: 4px; color: var(--muted); font-size: .875rem; }
+.explanation-details dd { font-weight: 650; overflow-wrap: anywhere; }
+.explanation-text { line-height: 1.5; overflow-wrap: anywhere; }
+.explanation-actions { display: flex; justify-content: flex-end; margin-top: 18px; }
 
 @media (max-width: 1050px) {
   .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -165,4 +176,6 @@ td:last-child .priority { white-space: nowrap; }
   .file-picker .button { width: 100%; }
   .action-row .button { flex: 1 1 155px; }
   .table-region { scrollbar-color: #adbae2 #f2f5fc; }
+  .explanation-button { display: flex; min-height: 42px; margin: 5px 0 0; }
+  .explanation-dialog { padding: 16px; }
 }

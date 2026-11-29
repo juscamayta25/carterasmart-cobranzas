@@ -1,0 +1,213 @@
+# CODEX — CARTERASMART V2: MEJORA DE EXPLICABILIDAD
+
+La V1 de CarteraSmart fue construida, probada y publicada correctamente.
+
+Ahora necesito realizar la **segunda etapa de mi actividad universitaria**: solicitar una mejora concreta a partir de una limitación observada en la primera versión.
+
+## 1. PROYECTO
+
+Repositorio:
+
+https://github.com/juscamayta25/carterasmart-cobranzas
+
+Directorio local:
+
+C:\Users\USUARIO\Documents\Proyectos\carterasmart-cobranzas
+
+Versión inicial:
+
+- Etiqueta: `v1-inicial`
+- Commit: `0cc2b0f58e78c6e4615c2f33e3add467eb9789e3`
+
+Trabaja sobre la rama `main` actual.
+
+No elimines ni modifiques la etiqueta V1. No reconstruyas la aplicación ni crees otro repositorio.
+
+## 2. OBSERVACIÓN DE LA V1
+
+Al revisar la aplicación observé que identifica correctamente los contratos atrasados y muestra prioridades, pero el analista no puede conocer directamente la razón específica de cada clasificación.
+
+Por ejemplo, un contrato con 142 días de atraso aparece como «Prioridad crítica», pero no explica qué regla determinó ese resultado.
+
+Esto limita la transparencia del análisis y obliga al usuario a consultar las reglas manualmente.
+
+## 3. MEJORA SOLICITADA
+
+Implementa una funcionalidad llamada:
+
+**«¿Por qué esta prioridad?»**
+
+En la tabla de resultados, cada contrato debe tener una opción que permita mostrar una explicación individual.
+
+Al utilizarla, presentar:
+
+- Identificador del contrato.
+- Días de atraso observados.
+- Prioridad asignada.
+- Regla exacta aplicada.
+- Breve explicación en lenguaje natural.
+
+Utiliza exclusivamente estas reglas:
+
+- 0 días: Al día.
+- 1–30 días: Prioridad media.
+- 31–60 días: Prioridad alta.
+- 61 o más días: Prioridad crítica.
+
+Ejemplo:
+
+Contrato: CS-012
+Días de atraso: 142
+Prioridad: Crítica
+Regla aplicada: 61 días o más.
+Explicación: El contrato registra 142 días de atraso, por lo que supera el umbral de 61 días establecido para prioridad crítica.
+
+La explicación debe generarse mediante lógica determinista en JavaScript, utilizando el resultado real del análisis.
+
+No utilices inteligencia artificial para inventar explicaciones.
+
+No atribuyas probabilidades de incumplimiento, políticas bancarias reales ni acciones crediticias que no figuren en las reglas.
+
+## 4. EXPERIENCIA DE USUARIO
+
+Quiero que la mejora sea claramente visible para el profesor.
+
+Implementa una de estas alternativas:
+
+- Un botón «Ver explicación» por contrato que despliegue un panel.
+- Una fila expandible accesible que muestre los criterios utilizados.
+
+Elige la opción más clara y profesional.
+
+Requisitos:
+
+- Diseño coherente con la V1.
+- Funcionamiento en computadora y celular.
+- Explicación sencilla y legible.
+- Buen contraste.
+- Controles accesibles por teclado.
+- Posibilidad de cerrar la explicación.
+- No interpretar datos provenientes del CSV como HTML.
+
+No modifiques innecesariamente el diseño general.
+
+## 5. CONSERVAR LAS FUNCIONES ANTERIORES
+
+Las siguientes funcionalidades deben permanecer intactas:
+
+- Cargar CSV.
+- Cargar datos ficticios.
+- Validar archivos.
+- Rechazar datos inválidos.
+- Calcular los seis indicadores.
+- Clasificar las prioridades.
+- Ordenar contratos.
+- Mostrar la tabla.
+- GitHub Pages.
+- Diseño responsive.
+
+No cambies las reglas de priorización.
+
+No modifiques los 24 contratos ficticios existentes.
+
+Los indicadores actuales deben conservar sus valores al utilizar el CSV de ejemplo.
+
+## 6. PRUEBAS DE LA V2
+
+Realiza la tercera prueba obligatoria de la actividad.
+
+### Prueba 3 — Verificación de la mejora
+
+Entrada:
+
+Archivo `data/contratos_ejemplo.csv`.
+
+Contrato seleccionado:
+
+`CS-012`
+
+Dato verificado en la V1:
+
+142 días de atraso.
+
+Resultado esperado:
+
+- El sistema muestra prioridad crítica.
+- Se puede abrir «Ver explicación».
+- Aparece la regla «61 días o más».
+- La justificación indica que 142 días cumplen esa regla.
+- Los seis indicadores no cambian.
+- El usuario puede cerrar la explicación.
+
+Ejecuta la prueba en un navegador real y registra el resultado observado.
+
+No declares aprobado un resultado sin verificarlo.
+
+Además, comprueba los límites de clasificación con valores ficticios de 0, 1, 30, 31, 60 y 61 días.
+
+Verifica que la nueva funcionalidad no altere las pruebas 1 y 2.
+
+## 7. EVIDENCIA ACADÉMICA
+
+Conserva los archivos originales de la V1.
+
+Crea:
+
+`docs/evidencias/prompt-mejora-v2.txt`
+
+Guarda allí literalmente esta instrucción, sin reescribirla ni resumirla.
+
+Crea:
+
+`docs/evidencias/pruebas-v2.md`
+
+Documenta:
+
+- Datos de entrada.
+- Resultado esperado.
+- Resultado observado.
+- Estado de la prueba.
+- Cambios realizados respecto a V1.
+
+Guarda una captura auténtica de Chrome:
+
+`docs/evidencias/mejora-v2.png`
+
+Debe mostrar claramente un contrato y su explicación expandida.
+
+Conserva también las capturas anteriores.
+
+## 8. GITHUB Y PUBLICACIÓN
+
+Cuando la implementación y las pruebas estén aprobadas:
+
+1. Actualiza el README con una sección «Mejora de la V2».
+2. Explica qué problema se observó en V1 y cómo se resolvió.
+3. Crea un commit específico para V2.
+4. Conserva el identificador de ese commit.
+5. Crea la etiqueta `v2-mejora`.
+6. Publica en el mismo repositorio.
+7. Verifica el funcionamiento de GitHub Pages desde la URL pública.
+
+La etiqueta `v1-inicial` debe permanecer intacta para demostrar el antes y después.
+
+No realices force push ni borres el historial.
+
+## 9. INFORME FINAL
+
+Entrégame:
+
+1. Resumen de los cambios V1 → V2.
+2. Archivos modificados.
+3. Resultado real de las tres pruebas.
+4. Captura de la mejora funcionando.
+5. Commit de la V2.
+6. Confirmación de ambas etiquetas.
+7. Enlace público verificado.
+8. Confirmación de que las funciones de la V1 siguen operativas.
+
+No prepares todavía la ficha académica definitiva: primero quiero comprobar la V2 y sus evidencias.
+
+OBJETIVO:
+
+Demostrar mediante una mejora concreta y verificable que Codex desarrolló una primera versión, recibió retroalimentación del usuario y evolucionó la aplicación manteniendo su funcionamiento.

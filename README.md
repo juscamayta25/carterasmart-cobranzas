@@ -15,6 +15,14 @@ La revisión manual de contratos dificulta identificar atrasos y decidir qué co
 - Presenta el ID, cliente, días de atraso, saldo vencido y prioridad de cada contrato. La tabla va desde los contratos de prioridad crítica hasta los contratos al día. Dentro de una prioridad muestra primero los mayores atrasos.
 - Muestra los errores de carga y validación con instrucciones para corregir el CSV.
 
+## Mejora de la V2
+
+En la V1, la tabla mostraba la prioridad de cada contrato. Para conocer el motivo de una clasificación, el analista tenía que comparar los días de atraso con el panel general de reglas.
+
+Después de ejecutar el análisis en la V2, pulsa **Ver explicación** junto al contrato de interés. El diálogo **¿Por qué esta prioridad?** muestra el ID del contrato, los días de atraso observados, la prioridad asignada, la regla exacta y una breve justificación. JavaScript genera la explicación a partir del resultado del análisis y de las reglas de la V1. Para volver a la tabla, pulsa **Cerrar explicación** o Escape.
+
+Consulta la [instrucción original de la mejora](docs/evidencias/prompt-mejora-v2.txt), el [registro de pruebas de la V2](docs/evidencias/pruebas-v2.md) y la [captura de la explicación](docs/evidencias/mejora-v2.png).
+
 ## Cómo ejecutarla y usarla
 
 La aplicación usa HTML5, CSS3, JavaScript y archivos CSV. Se sirve como sitio estático compatible con GitHub Pages. El navegador realiza todo el procesamiento.
@@ -52,10 +60,10 @@ La aplicación rechaza el archivo completo si está vacío, tiene un formato inc
 | --- | --- |
 | `index.html` | Interfaz del panel. |
 | `css/styles.css` | Estilos y diseño adaptable. |
-| `js/app.js` | Carga de archivos e interacción con el panel. |
-| `js/cartera.mjs` | Lectura, validación, clasificación e indicadores. |
+| `js/app.js` | Carga de archivos, interacción con el panel y vista de explicación. |
+| `js/cartera.mjs` | Lectura, validación, clasificación, indicadores y generación de explicaciones. |
 | [`data/contratos_ejemplo.csv`](data/contratos_ejemplo.csv) | Cartera ficticia para probar el análisis. |
-| [`docs/evidencias/`](docs/evidencias/) | Encargo inicial, entradas y evidencias de las pruebas. |
+| [`docs/evidencias/`](docs/evidencias/) | Encargos originales, entradas y evidencias de las pruebas de ambas versiones. |
 
 Consulta el [registro de pruebas de la V1](docs/evidencias/pruebas-v1.md) y el [encargo original de Codex](docs/evidencias/prompt-inicial.txt).
 

@@ -1,4 +1,4 @@
-import { analyzeContracts, parseContracts } from './cartera.mjs';
+import { analyzeContracts, explainPriority, parseContracts } from './cartera.mjs';
 
 const fileInput = document.querySelector('#csv-file');
 const selectFile = document.querySelector('#select-file');
@@ -13,6 +13,14 @@ const tableDetail = document.querySelector('#table-detail');
 const priorityHeading = document.querySelector('#priority-heading');
 const contractRows = document.querySelector('#contract-rows');
 const emptyTable = document.querySelector('#empty-table');
+const explanationDialog = document.querySelector('#priority-explanation');
+const explanationFields = {
+  contract: document.querySelector('#explanation-contract'),
+  days: document.querySelector('#explanation-days'),
+  priority: document.querySelector('#explanation-priority'),
+  rule: document.querySelector('#explanation-rule'),
+  text: document.querySelector('#explanation-text'),
+};
 const kpis = {
   total: document.querySelector('#kpi-total'),
   current: document.querySelector('#kpi-current'),
@@ -68,18 +76,48 @@ function appendCell(row, value, className) {
   cell.textContent = value;
 }
 
+function setPriorityBadge(badge, priority) {
+  badge.className = `priority priority-${priority.key}`;
+  badge.textContent = priority.label;
+}
+
+function showExplanation(contract) {
+  const { rule, explanation } = explainPriority(contract);
+  explanationFields.contract.textContent = contract.id;
+  explanationFields.days.textContent = numberFormat.format(contract.days);
+  setPriorityBadge(explanationFields.priority, contract.priority);
+  explanationFields.rule.textContent = rule;
+  explanationFields.text.textContent = explanation;
+  explanationDialog.showModal();
+}
+
 function renderContracts(contracts, analyzed = false) {
+  if (explanationDialog.open) explanationDialog.close();
   const rows = document.createDocumentFragment();
   for (const contract of contracts) {
     const row = document.createElement('tr');
-    appendCell(row, contract.id, 'contract-id');
+    const identity = document.createElement('span');
+    identity.className = 'contract-id';
+    identity.textContent = contract.id;
+    const identityCell = row.insertCell();
+    identityCell.append(identity);
+    if (analyzed) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'button explanation-button';
+      button.textContent = 'Ver explicación';
+      button.setAttribute('aria-label', `Ver explicación de ${contract.id}`);
+      button.setAttribute('aria-haspopup', 'dialog');
+      button.setAttribute('aria-controls', explanationDialog.id);
+      button.addEventListener('click', () => showExplanation(contract));
+      identityCell.append(button);
+    }
     appendCell(row, contract.client);
     appendCell(row, numberFormat.format(contract.days), 'numeric');
     appendCell(row, formatBalance(contract.balanceCents), 'numeric');
     if (analyzed) {
       const badge = document.createElement('span');
-      badge.className = `priority priority-${contract.priority.key}`;
-      badge.textContent = contract.priority.label;
+      setPriorityBadge(badge, contract.priority);
       row.insertCell().append(badge);
     }
     rows.append(row);
@@ -92,7 +130,7 @@ function renderContracts(contracts, analyzed = false) {
   if (!contracts.length) {
     tableDetail.textContent = 'Aquí aparecerán los contratos del archivo validado.';
   } else if (analyzed) {
-    tableDetail.textContent = `${contractCount(contracts.length)} en orden de mayor a menor prioridad.`;
+    tableDetail.textContent = `${contractCount(contracts.length)} en orden de mayor a menor prioridad. Usa «Ver explicación» para consultar la regla aplicada.`;
   } else {
     tableDetail.textContent = `Vista previa de ${contractCount(contracts.length)} en el orden del CSV.`;
   }

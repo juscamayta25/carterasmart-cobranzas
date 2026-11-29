@@ -1,9 +1,11 @@
 const requiredColumns = ['id_contrato', 'cliente', 'dias_atraso', 'saldo_vencido'];
 
-const currentPriority = Object.freeze({ key: 'current', label: 'Al día' });
-const mediumPriority = Object.freeze({ key: 'medium', label: 'Prioridad media' });
-const highPriority = Object.freeze({ key: 'high', label: 'Prioridad alta' });
-const criticalPriority = Object.freeze({ key: 'critical', label: 'Prioridad crítica' });
+const priorityRules = [
+  { minimumDays: 0, maximumDays: 0, priority: Object.freeze({ key: 'current', label: 'Al día' }) },
+  { minimumDays: 1, maximumDays: 30, priority: Object.freeze({ key: 'medium', label: 'Prioridad media' }) },
+  { minimumDays: 31, maximumDays: 60, priority: Object.freeze({ key: 'high', label: 'Prioridad alta' }) },
+  { minimumDays: 61, maximumDays: Infinity, priority: Object.freeze({ key: 'critical', label: 'Prioridad crítica' }) },
+];
 
 function readCsv(text) {
   const rows = [];
@@ -180,10 +182,32 @@ export function parseContracts(text) {
 }
 
 function priorityFor(days) {
-  if (days === 0) return currentPriority;
-  if (days <= 30) return mediumPriority;
-  if (days <= 60) return highPriority;
-  return criticalPriority;
+  return priorityRules.find(({ minimumDays, maximumDays }) => days >= minimumDays && days <= maximumDays).priority;
+}
+
+export function explainPriority({ days, priority }) {
+  const { minimumDays, maximumDays } = priorityRules.find((rule) => rule.priority.key === priority.key);
+  const observed = `${days} ${days === 1 ? 'día' : 'días'} de atraso`;
+  const label = priority.label.toLowerCase();
+
+  if (maximumDays === 0) {
+    return {
+      rule: `${maximumDays} días`,
+      explanation: `El contrato registra ${observed} y se encuentra al día.`,
+    };
+  }
+
+  if (maximumDays === Infinity) {
+    return {
+      rule: `${minimumDays} días o más`,
+      explanation: `El contrato registra ${observed} y cumple el mínimo de ${minimumDays} días para la ${label}.`,
+    };
+  }
+
+  return {
+    rule: `${minimumDays}–${maximumDays} días`,
+    explanation: `El contrato registra ${observed} y está dentro del intervalo de ${minimumDays} a ${maximumDays} días para la ${label}.`,
+  };
 }
 
 export function analyzeContracts(contracts) {
