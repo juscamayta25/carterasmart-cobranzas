@@ -1,0 +1,336 @@
+# CODEX — CARTERASMART V1: APLICACIÓN WEB DE PRIORIZACIÓN DE COBRANZAS
+
+Actúa como ingeniero senior de software, especialista en desarrollo frontend, aplicaciones de analítica financiera, experiencia de usuario (UX/UI) y control de calidad.
+
+Tu tarea es construir la **primera versión funcional (V1)** de una aplicación web para una actividad universitaria del curso Agentes Inteligentes para la Gestión de la UNMSM.
+
+El objetivo es obtener una aplicación profesional, funcional, fácil de utilizar y compatible con GitHub Pages.
+
+**IMPORTANTE: esta es solamente la primera versión. No desarrolles todavía la V2 ni las mejoras posteriores.**
+
+## 1. UBICACIÓN DEL PROYECTO
+
+Repositorio existente:
+
+https://github.com/juscamayta25/carterasmart-cobranzas
+
+Directorio local:
+
+C:\Users\USUARIO\Documents\Proyectos\carterasmart-cobranzas
+
+Trabaja exclusivamente en este proyecto.
+
+Verifica que el directorio corresponda al repositorio indicado. No sobrescribas archivos existentes sin revisar previamente su contenido.
+
+No crees otro repositorio.
+
+No modifiques mis proyectos de n8n, Librería, Agenda, Ferretería Financiera ni mi parcial anterior.
+
+## 2. PROBLEMA DE NEGOCIO
+
+Nombre de la aplicación:
+
+**CarteraSmart — Priorizador de Cobranzas Vehiculares**
+
+Usuario objetivo:
+
+Analistas y gestores de cobranza de entidades financieras que administran contratos de financiamiento vehicular.
+
+Problema:
+
+Los analistas necesitan identificar rápidamente qué contratos presentan atrasos y cuáles requieren atención prioritaria. La revisión manual dificulta clasificar la cartera y organizar las gestiones.
+
+Resultado esperado:
+
+Una aplicación que permita cargar datos, calcular indicadores de atraso y mostrar una clasificación objetiva de prioridades para apoyar la planificación de cobranzas.
+
+Todos los datos utilizados serán ficticios.
+
+Incluye en el README una formulación del problema de máximo cinco líneas, respetando esta definición.
+
+## 3. TECNOLOGÍAS
+
+Construye una aplicación web estática con:
+
+- HTML5.
+- CSS3.
+- JavaScript.
+- Archivos CSV para datos ficticios.
+
+Puedes utilizar bibliotecas frontend ligeras si resultan necesarias, pero prioriza una solución sencilla y mantenible.
+
+No utilices:
+
+- Backend obligatorio.
+- Bases de datos externas.
+- Servicios comerciales.
+- API keys.
+- Ollama.
+- Modelos LLM durante la ejecución.
+- Docker ni n8n.
+
+La aplicación debe funcionar directamente en GitHub Pages sin que mi computadora permanezca encendida.
+
+Codex será el agente de IA que construya la aplicación. La aplicación en sí no necesita ejecutar inteligencia artificial.
+
+## 4. FUNCIONALIDADES OBLIGATORIAS DE LA V1
+
+### A. Cargar datos
+
+El usuario debe poder:
+
+1. Cargar un archivo CSV desde su computadora.
+2. Utilizar un conjunto de datos ficticios incluidos en el proyecto.
+3. Visualizar los contratos cargados.
+4. Ejecutar el análisis presionando un botón claramente identificado.
+
+Utiliza estos campos obligatorios:
+
+- id_contrato
+- cliente
+- dias_atraso
+- saldo_vencido
+
+Todos los identificadores y nombres de clientes deben ser ficticios.
+
+Genera al menos 20 contratos de ejemplo con distintos niveles de atraso.
+
+### B. Validar datos
+
+Implementa validaciones para:
+
+- Archivo vacío.
+- Formato incorrecto.
+- Columnas obligatorias ausentes.
+- Días de atraso negativos.
+- Días de atraso no numéricos.
+- Saldo vencido negativo.
+- Saldo vencido no numérico.
+- Identificadores de contrato duplicados.
+- Filas incompletas.
+
+Muestra mensajes claros que expliquen el problema y cómo corregirlo.
+
+No reemplaces datos incorrectos automáticamente por cero.
+
+No calcules indicadores sobre registros inválidos sin avisar al usuario.
+
+Documenta el comportamiento ante errores.
+
+### C. Clasificación de prioridades
+
+Utiliza reglas deterministas:
+
+| Días de atraso | Clasificación |
+|---|---|
+| 0 | Al día |
+| 1–30 | Prioridad media |
+| 31–60 | Prioridad alta |
+| 61 o más | Prioridad crítica |
+
+Son reglas ilustrativas para la actividad académica, no políticas oficiales de una entidad financiera.
+
+El sistema debe calcular la clasificación de cada contrato mediante JavaScript.
+
+No utilices números aleatorios para asignar prioridades.
+
+### D. Indicadores principales
+
+Después de ejecutar el análisis, muestra:
+
+- Total de contratos.
+- Contratos al día.
+- Contratos con atraso.
+- Contratos de prioridad alta.
+- Contratos de prioridad crítica.
+- Saldo vencido total.
+
+Los indicadores deben calcularse exclusivamente a partir del conjunto de datos cargado y validado.
+
+### E. Resultados
+
+Implementa una tabla que muestre:
+
+- ID del contrato.
+- Cliente ficticio.
+- Días de atraso.
+- Saldo vencido.
+- Prioridad calculada.
+
+Ordena inicialmente los contratos desde la mayor prioridad hasta los contratos al día.
+
+No inventes resultados ni información adicional.
+
+## 5. DISEÑO VISUAL
+
+Quiero un diseño profesional de aplicación financiera, no una página académica de texto.
+
+Características:
+
+- Dashboard moderno.
+- Barra superior con nombre CarteraSmart.
+- Tarjetas de KPIs.
+- Sección para cargar CSV.
+- Botón de ejecutar análisis.
+- Tabla de resultados.
+- Colores diferenciados para cada prioridad.
+- Diseño responsive para computadora y celular.
+- Mensajes visuales claros de error y éxito.
+- Buena legibilidad y contraste.
+
+Utiliza un estilo corporativo, limpio y moderno.
+
+Incluye una leyenda discreta:
+
+"Aplicación demostrativa con datos ficticios. Las prioridades son referenciales y no constituyen decisiones crediticias automatizadas".
+
+## 6. DATOS DE EJEMPLO
+
+Crea un archivo:
+
+`data/contratos_ejemplo.csv`
+
+Debe contener al menos 20 contratos ficticios.
+
+Incluye deliberadamente:
+
+- Contratos con cero días de atraso.
+- Contratos con atraso entre 1 y 30 días.
+- Contratos con atraso entre 31 y 60 días.
+- Contratos con más de 60 días de atraso.
+- Saldos vencidos diferentes.
+
+Asegura que los valores sean coherentes con las reglas de clasificación.
+
+No utilices información real de clientes, bancos o empresas.
+
+## 7. ESTRUCTURA DEL REPOSITORIO
+
+Propón una estructura sencilla y ordenada.
+
+Como referencia:
+
+carterasmart-cobranzas/
+- index.html
+- css/
+  - styles.css
+- js/
+  - app.js
+- data/
+  - contratos_ejemplo.csv
+- docs/
+  - evidencias/
+- README.md
+
+Puedes ajustar la estructura si tienes una razón técnica justificada.
+
+Evita archivos innecesarios.
+
+## 8. PRIMERA ENTREGA DEL AGENTE
+
+Antes de comenzar a programar:
+
+1. Inspecciona el repositorio.
+2. Presenta un plan breve de implementación.
+3. Identifica los componentes y funcionalidades de la V1.
+4. Explica cómo verificarás que funciona.
+
+Después implementa la V1 completa siguiendo ese plan.
+
+Conserva el prompt inicial de esta conversación como evidencia del uso de Codex. Si no puedes recuperar el texto exacto, indica dónde debe archivarse manualmente; no inventes una transcripción.
+
+## 9. PRUEBAS DE LA V1
+
+Ejecuta y documenta, como mínimo, estas dos pruebas.
+
+**Prueba 1 — Caso habitual**
+
+Carga el CSV ficticio y ejecuta el análisis.
+
+Resultado esperado:
+
+- Todos los contratos válidos aparecen correctamente.
+- Las prioridades corresponden a los días de atraso.
+- Los KPIs coinciden con los cálculos.
+- No aparecen errores.
+
+**Prueba 2 — Datos inválidos**
+
+Utiliza un CSV sin la columna `dias_atraso`.
+
+Resultado esperado:
+
+- La aplicación identifica el problema.
+- Muestra un mensaje comprensible.
+- No presenta resultados engañosos.
+- Permite seleccionar otro archivo y corregir el error.
+
+Conserva la entrada utilizada, el resultado esperado, el resultado observado y la evidencia.
+
+No declares una prueba aprobada si no fue ejecutada.
+
+## 10. DOCUMENTACIÓN Y GITHUB
+
+Crea un README.md que explique:
+
+- Nombre y propósito de la aplicación.
+- Problema que resuelve.
+- Usuario objetivo.
+- Funcionalidades de la V1.
+- Tecnologías.
+- Estructura del proyecto.
+- Cómo ejecutar localmente.
+- Cómo utilizar datos ficticios.
+- Reglas de priorización.
+- Limitaciones de la versión inicial.
+
+Una vez aprobadas las pruebas:
+
+- Realiza un commit específico de la V1.
+- Conserva el identificador del commit.
+- Crea una etiqueta `v1-inicial` si resulta viable.
+- Publica la V1 en el repositorio GitHub existente.
+- Configura GitHub Pages si los permisos lo permiten.
+- Verifica que la URL pública cargue y funcione.
+
+No incluyas contraseñas ni datos personales.
+
+No sobrescribas el historial del repositorio ni realices un force push.
+
+## 11. MUY IMPORTANTE: NO IMPLEMENTAR AÚN LA V2
+
+La siguiente etapa de la actividad exige solicitar una mejora concreta después de revisar la primera versión.
+
+Por tanto, NO implementes todavía:
+
+- Explicaciones individuales de por qué cada contrato recibió su prioridad.
+- Recomendaciones de acciones específicas para cada contrato.
+- Exportación avanzada de resultados.
+- Nuevas funcionalidades no contempladas en esta V1.
+
+Esas mejoras se evaluarán y solicitarán posteriormente.
+
+Necesitamos conservar una diferencia observable entre la primera versión y la versión mejorada.
+
+## 12. ENTREGABLES DE ESTA ETAPA
+
+Al finalizar, entrégame:
+
+1. Resumen de la V1 desarrollada.
+2. Ruta local y archivos creados.
+3. Resultado real de las dos pruebas iniciales.
+4. Captura auténtica de la aplicación funcionando.
+5. Commit de la versión inicial.
+6. Enlace al repositorio.
+7. Enlace público de GitHub Pages si ya está disponible.
+8. Limitaciones o problemas pendientes.
+
+**DETENTE DESPUÉS DE ENTREGAR LA V1.**
+
+No desarrolles ni anticipes la V2.
+
+Quiero revisar personalmente la aplicación y después enviarte una segunda instrucción con la mejora solicitada.
+
+OBJETIVO FINAL DE ESTA ETAPA:
+
+Tener una V1 funcional, verificable, bien documentada y publicada, dejando evidencia auténtica de que fue construida con Codex.

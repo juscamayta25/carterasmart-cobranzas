@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111c39">
+  <meta name="description" content="CarteraSmart clasifica contratos de financiamiento vehicular según sus días de atraso.">
+  <title>CarteraSmart — Priorizador de Cobranzas Vehiculares</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%234468eb'/%3E%3Cpath d='M9 9v18h18M13 22l5-5 3 2 6-8m-5 0h5v5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon-library" aria-hidden="true" width="0" height="0">
+    <symbol id="icon-brand" viewBox="0 0 24 24"><path d="M4 5.5v13h16M7.5 15l4-4 3 2 5-6M15.5 7H20v4.5"/></symbol>
+    <symbol id="icon-upload" viewBox="0 0 24 24"><path d="M12 15V4m-4 4 4-4 4 4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="icon-file" viewBox="0 0 24 24"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10l-7-7Z"/><path d="M13 3v7h7M8 14h8m-8 3h5"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z"/></symbol>
+    <symbol id="icon-stack" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zm-9 9 9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="icon-high" viewBox="0 0 24 24"><path d="m5 14 7-7 7 7m-10 4 3-3 3 3"/></symbol>
+    <symbol id="icon-critical" viewBox="0 0 24 24"><path d="m10.3 4.8-7 12.3A2 2 0 0 0 5 20h14a2 2 0 0 0 1.7-2.9l-7-12.3a2 2 0 0 0-3.4 0ZM12 9v4m0 3h.01"/></symbol>
+    <symbol id="icon-wallet" viewBox="0 0 24 24"><path d="M19 8V6a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6m18 6h-5a2 2 0 0 0 0 4h5"/></symbol>
+    <symbol id="icon-rules" viewBox="0 0 24 24"><path d="M10 6h10m-10 6h10m-10 6h10M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
+    <symbol id="icon-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11m-6-6h18"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#contenido">Ir al contenido</a>
+  <header class="topbar">
+    <div class="page-width topbar-inner">
+      <a class="brand" href="#contenido">
+        <span class="brand-icon"><svg class="icon" aria-hidden="true"><use href="#icon-brand"/></svg></span>
+        <span>Cartera<span class="brand-accent">Smart</span></span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <a href="#resumen">Resumen</a>
+        <a href="#contratos">Contratos</a>
+      </nav>
+      <span class="demo-label"><span></span> Datos ficticios</span>
+    </div>
+  </header>
+
+  <main id="contenido" class="page-width dashboard">
+    <section class="hero" aria-labelledby="titulo">
+      <div class="hero-content">
+        <h1 id="titulo">Priorizador de<br class="hero-break"> cobranzas vehiculares</h1>
+        <p>Analiza los días de atraso de tu cartera y ordena los contratos por prioridad de atención.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="hero-orbit"></span><span class="hero-orbit"></span><span class="hero-orbit"></span>
+        <span class="hero-tile"><svg class="icon"><use href="#icon-brand"/></svg></span>
+      </div>
+    </section>
+
+    <section id="resumen" class="section" aria-labelledby="resumen-titulo">
+      <div class="section-heading">
+        <h2 id="resumen-titulo">Resumen de cartera</h2>
+        <p id="overview-detail">Carga un CSV y ejecuta el análisis para ver los indicadores.</p>
+      </div>
+      <dl class="kpi-grid">
+        <div class="kpi-card">
+          <dt>Contratos totales <span class="indicator-icon tone-blue" aria-hidden="true"><svg class="icon"><use href="#icon-stack"/></svg></span></dt>
+          <dd id="kpi-total">—</dd>
+        </div>
+        <div class="kpi-card">
+          <dt>Al día <span class="indicator-icon tone-mint" aria-hidden="true"><svg class="icon"><use href="#icon-check"/></svg></span></dt>
+          <dd id="kpi-current">—</dd>
+        </div>
+        <div class="kpi-card">
+          <dt>Con atraso <span class="indicator-icon tone-violet" aria-hidden="true"><svg class="icon"><use href="#icon-clock"/></svg></span></dt>
+          <dd id="kpi-late">—</dd>
+        </div>
+        <div class="kpi-card">
+          <dt>Prioridad alta <span class="indicator-icon tone-amber" aria-hidden="true"><svg class="icon"><use href="#icon-high"/></svg></span></dt>
+          <dd id="kpi-high">—</dd>
+        </div>
+        <div class="kpi-card">
+          <dt>Prioridad crítica <span class="indicator-icon tone-rose" aria-hidden="true"><svg class="icon"><use href="#icon-critical"/></svg></span></dt>
+          <dd id="kpi-critical">—</dd>
+        </div>
+        <div class="kpi-card kpi-money">
+          <dt>Saldo vencido total <span class="indicator-icon tone-blue" aria-hidden="true"><svg class="icon"><use href="#icon-wallet"/></svg></span></dt>
+          <dd id="kpi-balance">—</dd>
+        </div>
+      </dl>
+    </section>
+
+    <div class="workspace section">
+      <section class="panel panel-padding" aria-labelledby="carga-titulo">
+        <div class="panel-heading">
+          <span class="indicator-icon tone-blue"><svg class="icon" aria-hidden="true"><use href="#icon-upload"/></svg></span>
+          <div>
+            <h2 id="carga-titulo">Cargar cartera</h2>
+            <p>Selecciona un CSV de tu equipo o utiliza la cartera ficticia incluida.</p>
+          </div>
+        </div>
+        <div class="file-picker">
+          <svg class="icon file-icon" aria-hidden="true"><use href="#icon-file"/></svg>
+          <div class="file-details">
+            <p id="file-name">Archivo de contratos</p>
+            <p id="file-detail">CSV en UTF-8, separado por comas</p>
+          </div>
+          <input type="file" id="csv-file" accept=".csv,text/csv" hidden>
+          <button type="button" class="button button-outline" id="select-file">Seleccionar CSV</button>
+        </div>
+        <div class="action-row">
+          <button type="button" class="button button-quiet" id="load-example"><svg class="icon" aria-hidden="true"><use href="#icon-file"/></svg>Usar datos de ejemplo</button>
+          <button type="button" class="button button-primary" id="run-analysis" disabled><svg class="icon" aria-hidden="true"><use href="#icon-play"/></svg>Ejecutar análisis</button>
+        </div>
+        <div id="feedback" class="feedback" role="status" aria-live="polite" aria-atomic="true"></div>
+      </section>
+
+      <section class="panel panel-padding rules-panel" aria-labelledby="reglas-titulo">
+        <div class="panel-heading">
+          <span class="indicator-icon tone-violet"><svg class="icon" aria-hidden="true"><use href="#icon-rules"/></svg></span>
+          <div>
+            <h2 id="reglas-titulo">Reglas de prioridad</h2>
+            <p>Clasificación por días de atraso</p>
+          </div>
+        </div>
+        <dl class="rules-list">
+          <div><dt><span class="priority priority-critical">Crítica</span></dt><dd>61 días o más</dd></div>
+          <div><dt><span class="priority priority-high">Alta</span></dt><dd>31–60 días</dd></div>
+          <div><dt><span class="priority priority-medium">Media</span></dt><dd>1–30 días</dd></div>
+          <div><dt><span class="priority priority-current">Al día</span></dt><dd>0 días</dd></div>
+        </dl>
+      </section>
+    </div>
+
+    <section id="contratos" class="panel section contracts-panel" aria-labelledby="contratos-titulo">
+      <div class="panel-heading panel-padding contracts-heading">
+        <span class="indicator-icon tone-blue"><svg class="icon" aria-hidden="true"><use href="#icon-table"/></svg></span>
+        <div>
+          <h2 id="contratos-titulo">Contratos</h2>
+          <p id="table-detail">Aquí aparecerán los contratos del archivo validado.</p>
+        </div>
+      </div>
+      <div id="table-region" class="table-region" role="region" aria-labelledby="contratos-titulo" tabindex="0" hidden>
+        <table aria-describedby="table-detail">
+          <thead>
+            <tr>
+              <th scope="col">ID del contrato</th>
+              <th scope="col">Cliente</th>
+              <th scope="col" class="numeric">Días de atraso</th>
+              <th scope="col" class="numeric">Saldo vencido</th>
+              <th scope="col" id="priority-heading" hidden>Prioridad</th>
+            </tr>
+          </thead>
+          <tbody id="contract-rows"></tbody>
+        </table>
+      </div>
+      <p id="empty-table" class="empty-table">No hay contratos para mostrar.</p>
+    </section>
+  </main>
+
+  <footer class="page-width footer">
+    <svg class="icon" aria-hidden="true"><use href="#icon-info"/></svg>
+    <p>Aplicación demostrativa con datos ficticios. Las prioridades son referenciales y no constituyen decisiones crediticias automatizadas</p>
+  </footer>
+</body>
+</html>
